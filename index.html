@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jo Mart Supermarket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">J</div>
+      <div>
+        <div class="brand-name" id="storeNameDisplay">Jo Mart</div>
+        <div class="brand-sub">Supermarket</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="toggleEditMode()" id="editModeBtn" style="display:none;"><span>✏️</span><span class="label">Edit products</span></button>
+      <button class="icon-btn" onclick="openDrawer('settingsDrawer')" id="settingsBtn" style="display:none;"><span>⚙️</span><span class="label">Settings</span></button>
+      <button class="icon-btn" onclick="adminLogout()" id="logoutBtn" style="display:none;"><span>🚪</span><span class="label">Logout</span></button>
+      <button class="icon-btn" onclick="openLoginModal()" id="adminLoginBtn"><span>🔒</span><span class="label">Admin</span></button>
+      <a class="icon-btn" href="product.html" style="text-decoration:none;"><span>📋</span><span class="label">Full List</span></a>
+      <button class="icon-btn" onclick="openDrawer('signupDrawer')"><span>📝</span><span class="label">Sign Up</span></button>
+      <button class="icon-btn" onclick="openDrawer('cartDrawer')">
+        <span>🛒</span><span class="label">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="promo-banner" aria-hidden="true">
+  <div class="promo-track">
+    <span class="promo-item">🎉 Free delivery on orders over $50</span>
+    <span class="promo-item">🥑 Fresh produce restocked daily</span>
+    <span class="promo-item">💳 All major cards accepted</span>
+    <span class="promo-item">🛒 New arrivals every week</span>
+    <span class="promo-item">🎉 Free delivery on orders over $50</span>
+    <span class="promo-item">🥑 Fresh produce restocked daily</span>
+    <span class="promo-item">💳 All major cards accepted</span>
+    <span class="promo-item">🛒 New arrivals every week</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="dot"></span> Fresh stock, updated daily</div>
+    <h1 id="heroTitle">Welcome to <span class="accent">Jo Mart</span> Supermarket</h1>
+    <p class="lede" id="heroSub">Everything your kitchen needs — fresh produce, pantry staples, and daily essentials, all in one place.</p>
+    <div class="hero-search" onclick="window.location.href='product.html'">
+  <input type="text" id="searchInput" placeholder="Search for milk, bread, apples..." onfocus="window.location.href='product.html'" readonly>
+  <button onclick="window.location.href='product.html'">Search</button>
+</div>
+  </div>
+  <div class="hero-stamp">
+    <div class="hero-stamp-inner">TODAY'S<span>DEALS</span>ON NOW</div>
+  </div>
+</section>
+
+<div class="cats">
+  <div class="cats-row" id="catsRow"></div>
+</div>
+
+<main>
+  <div class="section-head">
+    <h2 id="sectionTitle">Featured Picks</h2>
+    <span class="count" id="productCount"></span>
+    <a href="product.html" style="margin-left:auto;font-size:13.5px;font-weight:700;color:var(--forest);text-decoration:none;">See all products →</a>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<footer>
+  <b id="footerStoreName">Jo Mart Supermarket</b> — quality groceries, honest prices.
+</footer>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
+
+<!-- Cart Drawer -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="field" style="text-align:left;margin-bottom:14px;">
+      <label>Your name (for this order)</label>
+      <input type="text" id="checkoutName" placeholder="Enter your name">
+    </div>
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-primary" style="width:100%" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<!-- Settings Drawer -->
+<div class="drawer" id="settingsDrawer">
+  <div class="drawer-head">
+    <h3>Settings</h3>
+    <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+      <h3 style="margin:0;font-size:16px;color:var(--forest-dark);">Admin Account</h3>
+      <button class="btn-outline" onclick="adminLogout()">Log out</button>
+    </div>
+    <div class="field">
+      <label>Change password</label>
+      <input type="password" id="setNewPassword" placeholder="Leave blank to keep current password">
+    </div>
+    <div class="field">
+      <button class="btn-outline" style="width:100%" onclick="updateAdminPassword()">Update password</button>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">
+
+    <div class="field">
+      <label>Store name</label>
+      <input type="text" id="setStoreName" placeholder="Jo Mart">
+    </div>
+    <div class="field">
+      <label>Welcome subtitle</label>
+      <textarea id="setSubtitle" rows="2"></textarea>
+    </div>
+    
+    <div class="field">
+      <label>Currency / Amount Symbol</label>
+      <select id="setCurrencySelect" onchange="handlePresetCurrencyChange(this)">
+        <option value="$">USD / AUD / CAD ($)</option>
+        <option value="€">EUR (€)</option>
+        <option value="£">GBP (£)</option>
+        <option value="₹">INR (₹)</option>
+        <option value="¥">JPY / CNY (¥)</option>
+        <option value="₦">NGN (₦)</option>
+        <option value="R$">BRL (R$)</option>
+        <option value="custom">Custom Symbol...</option>
+      </select>
+    </div>
+    <div class="field" id="customCurrencyWrapper" style="display:none;">
+      <label>Custom Currency Symbol</label>
+      <input type="text" id="setCustomCurrency" placeholder="e.g. KSh, ₱, R" maxlength="5">
+    </div>
+
+    <div class="toggle-row">
+      <div><div class="tr-label">Enable edit mode by default</div><div class="tr-sub">Show edit/delete buttons on load</div></div>
+      <label class="switch"><input type="checkbox" id="setEditDefault"><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><div class="tr-label">Show out-of-stock items</div><div class="tr-sub">Hide sold-out products from shoppers</div></div>
+      <label class="switch"><input type="checkbox" id="setShowOOS"><span class="slider"></span></label>
+    </div>
+
+    <div class="field" style="margin-top:22px;">
+      <button class="btn-primary" style="width:100%" onclick="saveSettings()">Save settings</button>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16px;color:var(--forest-dark);">Manage Categories</h3>
+    </div>
+    <div class="field-row" style="align-items:flex-end;">
+      <div class="field" style="flex:1;">
+        <label>New category name</label>
+        <input type="text" id="newCategoryName" placeholder="e.g. Snacks & Chips">
+      </div>
+      <div class="field" style="flex:0 0 auto;">
+        <button class="btn-outline" onclick="addCategory()">+ Add</button>
+      </div>
+    </div>
+    <div class="product-list-admin" id="adminCategoryList"></div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16px;color:var(--forest-dark);">Customer Orders</h3>
+      <span class="count" id="orderCount"></span>
+    </div>
+    <div class="product-list-admin" id="ordersList"></div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16px;color:var(--forest-dark);">Manage Products</h3>
+      <button class="btn-outline" onclick="openProductEditor(null)">+ Add product</button>
+    </div>
+    <div class="product-list-admin" id="adminProductList"></div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">
+    <button class="btn-danger" style="width:100%" onclick="resetAllData()">Reset store to defaults</button>
+  </div>
+</div>
+
+<!-- Product Editor Drawer -->
+<div class="drawer" id="productDrawer">
+  <div class="drawer-head">
+    <h3 id="productDrawerTitle">Add Product</h3>
+    <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <input type="hidden" id="editProductId">
+    <div class="field">
+      <label>Product name</label>
+      <input type="text" id="pName" placeholder="e.g. Fuji Apples">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Price</label>
+        <input type="number" id="pPrice" step="0.01" placeholder="2.99">
+      </div>
+      <div class="field">
+        <label>Original price (optional)</label>
+        <input type="number" id="pOldPrice" step="0.01" placeholder="3.99">
+      </div>
+    </div>
+    <div class="field">
+      <label>Unit</label>
+      <input type="text" id="pUnit" placeholder="e.g. per kg, 1L bottle, pack of 6">
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <input type="text" id="pCategory" placeholder="e.g. Fruits & Vegetables" list="catList">
+      <datalist id="catList"></datalist>
+    </div>
+    <div class="field">
+      <label>Emoji / icon</label>
+      <input type="text" id="pEmoji" placeholder="🍎" maxlength="4">
+    </div>
+    <div class="field">
+      <label>Product photo (Stored in Local Browser)</label>
+      <input type="file" id="pImage" accept="image/*" onchange="previewProductImage(event)">
+      <p style="font-size:11.5px;color:#8a8175;margin:6px 0 0;">Images are saved locally in browser storage. All text metadata is stored in Firebase.</p>
+      <img id="pImagePreview" style="display:none;width:100%;max-height:140px;object-fit:contain;background:var(--cream);border-radius:10px;margin-top:10px;padding:8px;">
+    </div>
+    <div class="toggle-row" style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;">
+      <div class="tr-label">In stock</div>
+      <label class="switch"><input type="checkbox" id="pStock" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row" style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;">
+      <div>
+        <div class="tr-label">Show on homepage (featured)</div>
+        <div class="tr-sub">Only 4 featured products show on the homepage; everything shows on the full product list.</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="pFeatured"><span class="slider"></span></label>
+    </div>
+  </div>
+  <div class="drawer-foot" style="display:flex;gap:10px;">
+    <button class="btn-danger" id="pDeleteBtn" style="display:none;" onclick="deleteProductFromEditor()">Delete</button>
+    <button class="btn-primary" style="flex:1;" onclick="saveProductFromEditor()">Save product</button>
+  </div>
+</div>
+
+<!-- Sign Up Drawer -->
+<div class="drawer" id="signupDrawer">
+  <div class="drawer-head">
+    <h3>Create an Account</h3>
+    <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <p style="color:#8a8175;font-size:13.5px;line-height:1.55;margin-bottom:20px;">
+      Sign up for updates on deals and new arrivals at Jo Mart — just your name and email, no password needed.
+    </p>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" id="signupName" placeholder="Your name">
+    </div>
+    <div class="field">
+      <label>Email address</label>
+      <input type="email" id="signupEmail" placeholder="you@example.com" onkeydown="if(event.key==='Enter') submitSignup()">
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn-primary" style="width:100%" onclick="submitSignup()">Sign Up</button>
+  </div>
+</div>
+
+<!-- Login Page/Modal -->
+<div class="login-overlay" id="loginOverlay" onclick="if(event.target===this) closeLoginModal()">
+  <div class="login-card">
+    <div class="login-mark">J</div>
+    <h2>Store Admin Login</h2>
+    <p class="login-sub">Sign in to manage Jo Mart's products and settings. Shoppers don't need an account to browse or buy.</p>
+    <div class="field" style="text-align:left;">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <p class="login-error" id="loginError"></p>
+    <button class="btn-primary" style="width:100%" onclick="doLogin()">Log in</button>
+    <button class="btn-outline" style="width:100%;margin-top:10px;" onclick="closeLoginModal()">Back to store</button>
+    <p class="login-hint">First time here? Default password is <code>jomart123</code> — change it after logging in.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="index.js"></script>
+</body>
+</html>
+
+```

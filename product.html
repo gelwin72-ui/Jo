@@ -1,0 +1,1195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Product List — Jo Mart Supermarket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --forest:#1B4332;
+    --forest-dark:#123024;
+    --mango:#F4A300;
+    --cream:#FFF8E7;
+    --tomato:#E63946;
+    --ink:#242321;
+    --paper:#ffffff;
+    --line:#e7ded0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;}
+  body,button,input,select{font-family:'Inter',sans-serif;}
+  h1,h2,h3,.display{font-family:'Archivo Black',sans-serif;}
+  body{background:var(--cream);color:var(--ink);}
+
+  header.topbar{
+    background:var(--forest);color:var(--cream);position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+  }
+  .topbar-inner{
+    max-width:1200px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:40px;height:40px;border-radius:10px;background:var(--mango);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Archivo Black',sans-serif;color:var(--forest-dark);font-size:20px;
+    transform:rotate(-4deg);flex-shrink:0;
+  }
+  .brand-name{font-size:20px;letter-spacing:0.5px;}
+  .brand-sub{font-size:11px;opacity:0.75;letter-spacing:1.5px;text-transform:uppercase;margin-top:-2px;}
+
+  .topbar-actions{display:flex;align-items:center;gap:10px;}
+  .icon-btn{
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:var(--cream);
+    border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;
+    display:flex;align-items:center;gap:6px;transition:background .15s ease, transform .1s ease;
+    text-decoration:none;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,0.16);}
+  .icon-btn:active{transform:scale(0.97);}
+  .cart-count{
+    background:var(--tomato);color:#fff;font-size:11px;font-weight:800;
+    border-radius:20px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+    padding:0 5px;
+  }
+
+  .page-head{max-width:1200px;margin:0 auto;padding:36px 20px 0;}
+  .page-head h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;color:var(--forest-dark);}
+  .page-head p{margin:0;color:#7a7264;font-size:15px;max-width:640px;line-height:1.5;}
+
+  .controls{max-width:1200px;margin:24px auto 0;padding:0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .search-box{
+    flex:1;min-width:220px;display:flex;background:var(--paper);border:1px solid var(--line);
+    border-radius:12px;padding:4px;box-shadow:0 4px 14px rgba(27,67,50,0.06);
+  }
+  .search-box input{flex:1;border:none;outline:none;padding:10px 14px;font-size:14.5px;border-radius:9px;background:transparent;color:var(--ink);}
+  .cats-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;}
+  .cats-row::-webkit-scrollbar{display:none;}
+  .cat-chip{
+    flex-shrink:0;border:1px solid var(--line);background:var(--paper);
+    padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13.5px;
+    color:var(--ink);white-space:nowrap;transition:.15s ease;
+  }
+  .cat-chip.active, .cat-chip:hover{background:var(--forest);color:var(--cream);border-color:var(--forest);}
+
+  main{max-width:1200px;margin:0 auto;padding:24px 20px 80px;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px;}
+  .section-head h2{font-size:20px;margin:0;color:var(--forest-dark);}
+  .count{font-size:13px;color:#7a7264;font-weight:600;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(210px,1fr));gap:18px;}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;position:relative;transition:transform .15s ease, box-shadow .15s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(27,67,50,0.12);}
+  .card-badge{
+    position:absolute;top:12px;left:12px;background:var(--tomato);color:#fff;font-size:11px;font-weight:800;
+    padding:4px 8px;border-radius:6px;letter-spacing:.4px;z-index:2;
+  }
+
+  .card-admin-actions{
+    position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:3;
+  }
+  .card-action-btn{
+    background:rgba(27,67,50,0.85);color:#fff;border:none;
+    width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:12px;
+    display:flex;align-items:center;justify-content:center;transition:background .15s ease;
+  }
+  .card-action-btn:hover{background:var(--forest-dark);}
+  .card-action-btn.delete-btn{background:rgba(230,57,70,0.9);}
+  .card-action-btn.delete-btn:hover{background:var(--tomato);}
+
+  .card-emoji{font-size:52px;text-align:center;background:var(--cream);border-radius:10px;padding:18px 0;margin-bottom:12px;}
+  .card-image{
+    width:100%;height:88px;object-fit:contain;background:var(--cream);border-radius:10px;
+    padding:10px;margin-bottom:12px;display:block;
+  }
+  .card-name{font-weight:700;font-size:15px;margin:0 0 3px;color:var(--ink);}
+  .card-unit{font-size:12px;color:#8a8175;margin:0 0 4px;}
+  .card-cat{font-size:11.5px;color:var(--forest);font-weight:700;margin:0 0 10px;text-transform:uppercase;letter-spacing:.3px;}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+  .card-price{font-family:'Archivo Black',sans-serif;font-size:17px;color:var(--forest-dark);}
+  .card-price small{font-family:'Inter',sans-serif;font-size:11px;color:#8a8175;font-weight:600;text-decoration:line-through;margin-left:4px;}
+
+  .add-btn{
+    background:var(--forest);color:#fff;border:none;width:34px;height:34px;border-radius:9px;cursor:pointer;
+    font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:.15s ease;
+  }
+  .add-btn:hover{background:var(--forest-dark);}
+  .add-btn:disabled{background:#c9c2b4;cursor:not-allowed;}
+  .stepper{display:flex;align-items:center;gap:8px;background:var(--forest);border-radius:9px;padding:2px;}
+  .stepper button{background:transparent;border:none;color:#fff;width:26px;height:30px;font-size:16px;cursor:pointer;font-weight:700;}
+  .stepper span{color:#fff;font-weight:700;font-size:13px;min-width:14px;text-align:center;}
+
+  .empty{text-align:center;padding:60px 20px;color:#8a8175;}
+  .empty h3{color:var(--forest-dark);margin-bottom:8px;}
+  .loading{text-align:center;padding:60px 20px;color:#8a8175;font-size:14px;}
+
+  footer{background:var(--forest-dark);color:rgba(255,248,231,0.7);text-align:center;padding:26px 20px;font-size:13px;}
+  footer b{color:var(--cream);}
+
+  .overlay{
+    position:fixed;inset:0;background:rgba(20,30,25,0.45);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:100;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(420px, 92vw);background:var(--paper);
+    transform:translateX(100%);transition:transform .25s ease;z-index:101;
+    display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,0.15);
+  }
+  .drawer.show{transform:translateX(0);}
+  .drawer-head{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;}
+  .drawer-head h3{margin:0;font-size:19px;color:var(--forest-dark);}
+  .drawer-close{background:var(--cream);border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;}
+  .drawer-body{flex:1;overflow-y:auto;padding:20px;}
+  .drawer-foot{padding:18px 20px;border-top:1px solid var(--line);}
+
+  .cart-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+  .cart-item .em{font-size:30px;background:var(--cream);border-radius:8px;padding:8px;}
+  .cart-item .ci-info{flex:1;}
+  .cart-item .ci-name{font-weight:700;font-size:14px;}
+  .cart-item .ci-price{font-size:12.5px;color:#8a8175;}
+  .cart-total-row{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px;color:var(--forest-dark);}
+
+  .field{margin-bottom:16px;text-align:left;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--forest-dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+  .field input, .field select{
+    width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit;outline:none;
+    background:var(--cream);
+  }
+  .field input:focus, .field select:focus{border-color:var(--forest);}
+  .field-row{display:flex;gap:10px;}
+  .field-row .field{flex:1;}
+
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);}
+  .toggle-row:last-child{border-bottom:none;}
+  .tr-label{font-weight:600;font-size:14px;}
+  .tr-sub{font-size:12px;color:#8a8175;margin-top:2px;}
+
+  .btn-outline{
+    background:transparent;border:1.5px solid var(--forest);color:var(--forest);font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:13.5px;
+  }
+  .btn-danger{
+    background:transparent;border:1.5px solid var(--tomato);color:var(--tomato);font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;font-size:13px;
+  }
+
+  .product-list-admin{margin-top:8px;}
+  .pl-row{
+    display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--cream);
+  }
+  .pl-row .em{font-size:22px;}
+  .pl-row .plinfo{flex:1;font-size:13px;}
+  .pl-row .plinfo b{display:block;font-size:13.5px;}
+  .pl-actions{display:flex;gap:6px;}
+  .pl-actions button{border:none;background:var(--paper);border:1px solid var(--line);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:12px;}
+
+  .btn-primary{
+    background:var(--mango);color:var(--forest-dark);border:none;font-weight:800;padding:11px 18px;border-radius:10px;
+    cursor:pointer;font-size:14px;
+  }
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--forest-dark);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;
+    opacity:0;transition:.25s ease;z-index:200;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,0.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .login-overlay{
+    position:fixed;inset:0;z-index:300;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(244,163,0,0.25), transparent 45%),
+      var(--forest-dark);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .2s ease;
+  }
+  .login-overlay.show{opacity:1;pointer-events:auto;}
+  .login-card{
+    background:var(--paper);border-radius:18px;padding:36px 32px;
+    width:100%;max-width:380px;text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .login-mark{
+    width:56px;height:56px;border-radius:14px;background:var(--mango);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+    font-family:'Archivo Black',sans-serif;color:var(--forest-dark);font-size:26px;
+    transform:rotate(-4deg);
+  }
+  .login-card h2{font-size:21px;margin:0 0 8px;color:var(--forest-dark);}
+  .login-sub{font-size:13.5px;color:#8a8175;line-height:1.5;margin:0 0 22px;}
+  .login-error{color:var(--tomato);font-size:13px;font-weight:600;min-height:18px;margin:0 0 10px;}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(auto-fill, minmax(170px,1fr));gap:14px;}
+    .page-head{padding-left:16px;padding-right:16px;}
+    .controls{padding-left:16px;padding-right:16px;}
+    main{padding:20px 16px 60px;}
+  }
+
+  @media (max-width:640px){
+    .topbar-inner{padding:12px 14px;gap:10px;}
+    .brand-name{font-size:16px;}
+    .brand-sub{font-size:10px;}
+    .brand-mark{width:34px;height:34px;font-size:17px;}
+    .topbar-actions{gap:6px;}
+    .icon-btn{padding:8px 10px;font-size:13px;}
+    .icon-btn span.label{display:none;}
+
+    .page-head{padding-top:24px;padding-left:14px;padding-right:14px;}
+    .page-head h1{font-size:24px;}
+    .page-head p{font-size:13.5px;}
+
+    .controls{padding-left:14px;padding-right:14px;gap:8px;}
+    .cats-row{gap:6px;}
+    .cat-chip{padding:8px 13px;font-size:12.5px;}
+
+    main{padding:18px 14px 60px;}
+    .section-head h2{font-size:18px;}
+
+    .grid{grid-template-columns:repeat(auto-fill, minmax(145px,1fr));gap:10px;}
+    .card{padding:11px;border-radius:11px;}
+    .card-emoji{font-size:38px;padding:14px 0;margin-bottom:9px;}
+    .card-name{font-size:13.5px;}
+    .card-unit{font-size:11px;}
+    .card-price{font-size:15px;}
+    .add-btn{width:30px;height:30px;font-size:16px;}
+    .stepper button{width:22px;height:26px;font-size:14px;}
+
+    .drawer{width:100vw;}
+    .drawer-head{padding:16px;}
+    .drawer-body{padding:16px;}
+    .drawer-foot{padding:14px 16px;}
+    .field-row{flex-direction:column;gap:0;}
+
+    .toast{max-width:90vw;font-size:13px;padding:11px 16px;text-align:center;}
+  }
+
+  @media (max-width:400px){
+    .grid{grid-template-columns:repeat(auto-fill, minmax(130px,1fr));gap:8px;}
+    .card-emoji{font-size:32px;padding:10px 0;}
+    .icon-btn{padding:7px 8px;}
+    .brand-sub{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">J</div>
+      <div>
+        <div class="brand-name" id="storeNameDisplay">Jo Mart</div>
+        <div class="brand-sub">Full Product List</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="icon-btn" href="index.html"><span>←</span><span class="label">Back to store</span></a>
+      <button class="icon-btn" onclick="handleAdminButton()" id="adminBtn"><span>🔒</span><span class="label">Admin</span></button>
+      <button class="icon-btn" onclick="openSettingsDrawer()" id="settingsBtn"><span>⚙️</span><span class="label">Settings</span></button>
+      <button class="icon-btn" onclick="openAddProductDrawer()"><span>➕</span><span class="label">Add Product</span></button>
+      <button class="icon-btn" onclick="openDrawer()">
+        <span>🛒</span><span class="label">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <h1>Every product, all in one place</h1>
+  <p id="pageSub">Browse the complete, always up-to-date catalog and order directly from this page. New products added by the store show up here automatically.</p>
+</div>
+
+<div class="controls">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products or categories..." oninput="renderProducts()">
+  </div>
+</div>
+<div class="controls" style="margin-top:10px;">
+  <div class="cats-row" id="catsRow"></div>
+</div>
+
+<main>
+  <div class="section-head">
+    <h2 id="sectionTitle">All Products</h2>
+    <span class="count" id="productCount"></span>
+  </div>
+  <div class="grid" id="productGrid">
+    <div class="loading">Loading products…</div>
+  </div>
+</main>
+
+<footer>
+  <b id="footerStoreName">Jo Mart Supermarket</b> — quality groceries, honest prices.
+</footer>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
+
+<!-- Cart Drawer -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="field">
+      <label>Your name (for this order)</label>
+      <input type="text" id="checkoutName" placeholder="Enter your name">
+    </div>
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-primary" style="width:100%" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<!-- Settings Drawer -->
+<div class="drawer" id="settingsDrawer">
+  <div class="drawer-head">
+    <h3>Store Settings</h3>
+    <button class="drawer-close" onclick="closeSettingsDrawer()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="field">
+      <label>Currency / Amount Symbol</label>
+      <select id="setCurrencySelect" onchange="handlePresetCurrencyChange(this)">
+        <option value="$">USD / AUD / CAD ($)</option>
+        <option value="€">EUR (€)</option>
+        <option value="£">GBP (£)</option>
+        <option value="₹">INR (₹)</option>
+        <option value="¥">JPY / CNY (¥)</option>
+        <option value="₦">NGN (₦)</option>
+        <option value="R$">BRL (R$)</option>
+        <option value="custom">Custom Symbol...</option>
+      </select>
+    </div>
+    <div class="field" id="customCurrencyWrapper" style="display:none;">
+      <label>Custom Currency Symbol</label>
+      <input type="text" id="setCustomCurrency" placeholder="e.g. KSh, ₱, R" maxlength="5">
+    </div>
+
+    <div class="field" style="margin-top:14px;">
+      <button class="btn-primary" style="width:100%" onclick="saveCurrencySetting()">Save Currency Symbol</button>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:22px 0;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16px;color:var(--forest-dark);">Manage Products</h3>
+      <button class="btn-outline" onclick="openAddProductDrawer()">+ Add product</button>
+    </div>
+
+    <!-- Product list inside Settings -->
+    <div class="product-list-admin" id="adminProductList"></div>
+  </div>
+</div>
+
+<!-- Product Editor Drawer (Add Product / Edit Product) -->
+<div class="drawer" id="addProductDrawer">
+  <div class="drawer-head">
+    <h3 id="productDrawerTitle">Add Product</h3>
+    <button class="drawer-close" onclick="closeAddProductDrawer()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <input type="hidden" id="editProductId">
+    <div class="field">
+      <label>Product name</label>
+      <input type="text" id="npName" placeholder="e.g. Fuji Apples">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Price</label>
+        <input type="number" id="npPrice" step="0.01" placeholder="2.99">
+      </div>
+      <div class="field">
+        <label>Original price (optional)</label>
+        <input type="number" id="npOldPrice" step="0.01" placeholder="3.99">
+      </div>
+    </div>
+    <div class="field">
+      <label>Unit</label>
+      <input type="text" id="npUnit" placeholder="e.g. per kg, 1L bottle, pack of 6">
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <input type="text" id="npCategory" placeholder="e.g. Fruits & Vegetables" list="npCatList">
+      <datalist id="npCatList"></datalist>
+    </div>
+    <div class="field">
+      <label>Emoji / icon</label>
+      <input type="text" id="npEmoji" placeholder="🍎" maxlength="4">
+    </div>
+    <div class="field">
+      <label>Product photo (Stored in Local Browser)</label>
+      <input type="file" id="npImage" accept="image/*" onchange="previewNewProductImage(event)">
+      <p style="font-size:11.5px;color:#8a8175;margin:6px 0 0;">Images are saved locally in browser storage. All text metadata is stored in Firebase.</p>
+      <img id="npImagePreview" style="display:none;width:100%;max-height:140px;object-fit:contain;background:var(--cream);border-radius:10px;margin-top:10px;padding:8px;">
+    </div>
+    <div class="toggle-row" style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;">
+      <div class="tr-label">In stock</div>
+      <label class="switch"><input type="checkbox" id="npStock" checked><span class="slider"></span></label>
+    </div>
+  </div>
+  <div class="drawer-foot" style="display:flex;gap:10px;">
+    <button class="btn-danger" id="npDeleteBtn" style="display:none;" onclick="deleteProductFromDrawer()">Delete</button>
+    <button class="btn-primary" style="flex:1;" onclick="submitNewProduct()">Save product</button>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="login-overlay" id="loginOverlay" onclick="if(event.target===this) closeLoginModal()">
+  <div class="login-card">
+    <div class="login-mark">J</div>
+    <h2>Admin Login</h2>
+    <p class="login-sub">Sign in to manage Jo Mart's settings or products. Sign in to continue.</p>
+    <div class="field" style="text-align:left;">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <p class="login-error" id="loginError"></p>
+    <button class="btn-primary" style="width:100%" onclick="doLogin()">Log in</button>
+    <button class="btn-primary" style="width:100%;margin-top:10px;background:var(--cream);color:var(--forest-dark);" onclick="closeLoginModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ================================================================
+   Product Text & Metadata: Firebase Realtime Database
+   Product Images: Stored in local browser (LocalStorage)
+   Currency/Amount Symbol: Firebase Settings sync & Live UI update
+   Admin Product List: Rendered in Settings + Side delete/edit on Grid
+================================================================ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  update,
+  remove,
+  onValue,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCXAxF1jEfsD9tlIG_MQFgH5MFsrdfoQco",
+  authDomain: "datafom-f6c83.firebaseapp.com",
+  projectId: "datafom-f6c83",
+  storageBucket: "datafom-f6c83.firebasestorage.app",
+  messagingSenderId: "1088943976163",
+  appId: "1:1088943976163:web:86dd62f34dd21d5ec31fd6",
+  measurementId: "G-YD6CH240GG"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+const productsRef = ref(database, "products");
+const settingsRef = ref(database, "settings");
+
+let products = [];
+let settings = { storeName: 'Jo Mart', currency: '$', adminPassword: 'jomart123' };
+let activeCategory = 'All';
+let cart = {}; 
+let localImageData = {};
+
+const ADMIN_SESSION_KEY = 'jomart_admin_session';
+let isAdmin = false;
+let pendingAction = null; // 'addProduct', 'settings', or { type: 'edit', id }
+
+/* ---------------- Local Image Storage Helpers ---------------- */
+function loadLocalImages(){
+  try {
+    const stored = localStorage.getItem('jomart_local_images');
+    localImageData = stored ? JSON.parse(stored) : {};
+  } catch(e) {
+    localImageData = {};
+  }
+}
+
+function saveLocalImage(key, base64Str){
+  localImageData[key] = base64Str;
+  try {
+    localStorage.setItem('jomart_local_images', JSON.stringify(localImageData));
+  } catch(e) {
+    showToast('Browser storage full. Image saved in memory for this session.');
+  }
+}
+
+function deleteLocalImage(key){
+  if(localImageData[key]){
+    delete localImageData[key];
+    try {
+      localStorage.setItem('jomart_local_images', JSON.stringify(localImageData));
+    } catch(e) {
+      console.error(e);
+    }
+  }
+}
+
+/* ---------------- Cart storage ---------------- */
+function loadCart(){
+  try{
+    const c = localStorage.getItem('jomart_cart');
+    cart = c ? JSON.parse(c) : {};
+  }catch(e){ cart = {}; }
+}
+function saveCart(){ localStorage.setItem('jomart_cart', JSON.stringify(cart)); }
+
+/* ---------------- Toast ---------------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ---------------- Categories ---------------- */
+function getCategories(){
+  const cats = Array.from(new Set(products.map(p=>p.category))).sort();
+  return ['All', ...cats];
+}
+
+function renderCategories(){
+  const row = document.getElementById('catsRow');
+  if(!row) return;
+  row.innerHTML = '';
+  getCategories().forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.className = 'cat-chip' + (cat===activeCategory ? ' active' : '');
+    btn.textContent = cat;
+    btn.onclick = ()=>{ activeCategory = cat; renderCategories(); renderProducts(); };
+    row.appendChild(btn);
+  });
+}
+
+/* ---------------- Product grid ---------------- */
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  if(!grid) return;
+  const searchInput = document.getElementById('searchInput');
+  const search = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+  let list = products.filter(p=>{
+    const matchesCat = activeCategory==='All' || p.category===activeCategory;
+    const matchesSearch = !search || p.name.toLowerCase().includes(search) || (p.category||'').toLowerCase().includes(search);
+    return matchesCat && matchesSearch;
+  });
+
+  const sectionTitle = document.getElementById('sectionTitle');
+  if(sectionTitle) sectionTitle.textContent = activeCategory==='All' ? 'All Products' : activeCategory;
+  
+  const productCount = document.getElementById('productCount');
+  if(productCount) productCount.textContent = list.length + (list.length===1 ? ' item' : ' items');
+
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">
+      <h3>No products found</h3>
+      <p>Try a different search or category.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  list.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    const qty = cart[p.id] || 0;
+    const badge = p.oldPrice ? `<div class="card-badge">SALE</div>` : (p.inStock===false ? `<div class="card-badge" style="background:#8a8175;">SOLD OUT</div>` : '');
+    
+    const imgSrc = localImageData[p.id] || p.imageUrl;
+    const media = imgSrc
+      ? `<img class="card-image" src="${imgSrc}" alt="${escapeHtml(p.name)}">`
+      : `<div class="card-emoji">${p.emoji || '🛒'}</div>`;
+
+    const adminActions = isAdmin ? `
+      <div class="card-admin-actions">
+        <button class="card-action-btn" onclick="openProductEditor('${p.id}')" title="Edit Product">✏️</button>
+        <button class="card-action-btn delete-btn" onclick="quickDeleteProduct('${p.id}')" title="Delete Product">🗑️</button>
+      </div>
+    ` : '';
+
+    card.innerHTML = `
+      ${badge}
+      ${adminActions}
+      ${media}
+      <p class="card-name">${escapeHtml(p.name)}</p>
+      <p class="card-unit">${escapeHtml(p.unit || '')}</p>
+      <p class="card-cat">${escapeHtml(p.category || 'Uncategorized')}</p>
+      <div class="card-bottom">
+        <div class="card-price">${settings.currency}${Number(p.price).toFixed(2)}${p.oldPrice ? `<small>${settings.currency}${Number(p.oldPrice).toFixed(2)}</small>` : ''}</div>
+        <div id="ctrl-${p.id}"></div>
+      </div>
+    `;
+    grid.appendChild(card);
+    renderCardControl(p, qty);
+  });
+}
+
+function renderCardControl(p, qty){
+  const el = document.getElementById('ctrl-' + p.id);
+  if(!el) return;
+  if(p.inStock===false){
+    el.innerHTML = `<button class="add-btn" disabled>+</button>`;
+    return;
+  }
+  if(qty>0){
+    el.innerHTML = `<div class="stepper">
+      <button onclick="changeQty('${p.id}',-1)">−</button>
+      <span>${qty}</span>
+      <button onclick="changeQty('${p.id}',1)">+</button>
+    </div>`;
+  }else{
+    el.innerHTML = `<button class="add-btn" onclick="changeQty('${p.id}',1)">+</button>`;
+  }
+}
+
+function changeQty(id, delta){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const current = cart[id] || 0;
+  const next = Math.max(0, current + delta);
+  if(next===0){ delete cart[id]; } else { cart[id] = next; }
+  saveCart();
+  renderCardControl(p, next);
+  updateCartCount();
+  renderCartBody();
+}
+
+function updateCartCount(){
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  const countEl = document.getElementById('cartCount');
+  if(countEl) countEl.textContent = total;
+}
+
+/* ---------------- Cart drawer ---------------- */
+function renderCartBody(){
+  const body = document.getElementById('cartBody');
+  if(!body) return;
+  const ids = Object.keys(cart);
+  if(ids.length===0){
+    body.innerHTML = `<div class="empty"><h3>Your cart is empty</h3><p>Add some groceries to get started.</p></div>`;
+    const totalEl = document.getElementById('cartTotal');
+    if(totalEl) totalEl.textContent = settings.currency + '0.00';
+    return;
+  }
+  let total = 0;
+  body.innerHTML = ids.map(id=>{
+    const p = products.find(x=>x.id===id);
+    if(!p) return '';
+    const qty = cart[id];
+    total += qty * Number(p.price);
+    return `<div class="cart-item">
+      <div class="em">${p.emoji||'🛒'}</div>
+      <div class="ci-info">
+        <div class="ci-name">${escapeHtml(p.name)}</div>
+        <div class="ci-price">${settings.currency}${Number(p.price).toFixed(2)} × ${qty}</div>
+      </div>
+      <div class="stepper">
+        <button onclick="changeQty('${id}',-1)">−</button>
+        <span>${qty}</span>
+        <button onclick="changeQty('${id}',1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  const totalEl = document.getElementById('cartTotal');
+  if(totalEl) totalEl.textContent = settings.currency + total.toFixed(2);
+}
+
+function openDrawer(){
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('cartDrawer').classList.add('show');
+  renderCartBody();
+}
+
+function closeAllDrawers(){
+  document.getElementById('overlay').classList.remove('show');
+  document.querySelectorAll('.drawer').forEach(d => d.classList.remove('show'));
+}
+
+/* ---------------- Admin Product List in Settings ---------------- */
+function renderAdminProductList(){
+  const el = document.getElementById('adminProductList');
+  if(!el) return;
+  if(!products.length){
+    el.innerHTML = `<p style="color:#8a8175;font-size:13px;">No products yet. Add your first product above.</p>`;
+    return;
+  }
+
+  el.innerHTML = products.map(p=>{
+    const imgSrc = localImageData[p.id] || p.imageUrl;
+    const thumb = imgSrc
+      ? `<img src="${imgSrc}" style="width:32px;height:32px;object-fit:cover;border-radius:6px;">`
+      : `<div class="em">${p.emoji||'🛒'}</div>`;
+
+    return `<div class="pl-row">
+      ${thumb}
+      <div class="plinfo">
+        <b>${escapeHtml(p.name)}</b>
+        ${settings.currency}${Number(p.price).toFixed(2)} · ${escapeHtml(p.category||'Uncategorized')}${!p.inStock ? ' · <span style="color:var(--tomato)">Out of stock</span>':''}
+      </div>
+      <div class="pl-actions">
+        <button onclick="openProductEditor('${p.id}')" title="Edit">✏️</button>
+        <button onclick="quickDeleteProduct('${p.id}')" title="Delete">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- Currency / Amount Symbol Settings ---------------- */
+function openSettingsDrawer(){
+  if(!isAdmin){
+    pendingAction = 'settings';
+    openLoginModal();
+    return;
+  }
+  populateCurrencyDropdown(settings.currency);
+  renderAdminProductList();
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('settingsDrawer').classList.add('show');
+}
+
+function closeSettingsDrawer(){
+  document.getElementById('settingsDrawer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function populateCurrencyDropdown(currentSymbol){
+  const select = document.getElementById('setCurrencySelect');
+  const customWrapper = document.getElementById('customCurrencyWrapper');
+  const customInput = document.getElementById('setCustomCurrency');
+  if(!select) return;
+
+  let foundPreset = false;
+  for(let i=0; i<select.options.length; i++){
+    if(select.options[i].value === currentSymbol){
+      select.selectedIndex = i;
+      foundPreset = true;
+      break;
+    }
+  }
+
+  if(!foundPreset){
+    select.value = 'custom';
+    if(customWrapper) customWrapper.style.display = 'block';
+    if(customInput) customInput.value = currentSymbol || '';
+  } else {
+    if(customWrapper) customWrapper.style.display = 'none';
+    if(customInput) customInput.value = '';
+  }
+}
+
+function handlePresetCurrencyChange(selectElem){
+  const customWrapper = document.getElementById('customCurrencyWrapper');
+  if(selectElem.value === 'custom'){
+    if(customWrapper) customWrapper.style.display = 'block';
+    document.getElementById('setCustomCurrency')?.focus();
+  } else {
+    if(customWrapper) customWrapper.style.display = 'none';
+  }
+}
+
+async function saveCurrencySetting(){
+  const selectVal = document.getElementById('setCurrencySelect').value;
+  let newCurrency = selectVal;
+  if(selectVal === 'custom'){
+    newCurrency = document.getElementById('setCustomCurrency').value.trim();
+  }
+
+  if(!newCurrency){
+    showToast('Please enter or select a valid currency symbol.');
+    return;
+  }
+
+  try {
+    await update(settingsRef, { currency: newCurrency });
+    settings.currency = newCurrency;
+    renderProducts();
+    renderCartBody();
+    renderAdminProductList();
+    closeSettingsDrawer();
+    showToast('Currency symbol updated to ' + newCurrency);
+  } catch(err) {
+    console.error('Error saving currency settings:', err);
+    showToast('Could not save settings. Check your connection.');
+  }
+}
+
+/* ---------------- Checkout ---------------- */
+async function checkout(){
+  const ids = Object.keys(cart);
+  if(ids.length===0){ showToast('Your cart is empty'); return; }
+
+  const nameEl = document.getElementById('checkoutName');
+  const customerName = nameEl.value.trim();
+  if(!customerName){
+    showToast('Please enter your name to place the order');
+    nameEl.focus();
+    return;
+  }
+
+  const orderItems = ids.map(id=>{
+    const p = products.find(x=>x.id===id);
+    if(!p) return null;
+    const qty = cart[id];
+    return {
+      id,
+      name: p.name,
+      price: Number(p.price),
+      qty,
+      subtotal: +(Number(p.price) * qty).toFixed(2)
+    };
+  }).filter(Boolean);
+
+  const total = +orderItems.reduce((sum,i)=>sum + i.subtotal, 0).toFixed(2);
+
+  try{
+    await set(ref(database, 'orders/' + customerName), {
+      name: customerName,
+      items: orderItems,
+      total,
+      currency: settings.currency,
+      status: 'new',
+      createdAt: serverTimestamp()
+    });
+
+    cart = {};
+    saveCart();
+    updateCartCount();
+    nameEl.value = '';
+    renderCartBody();
+    renderProducts();
+    closeAllDrawers();
+    showToast('Order placed! Thank you for shopping at ' + settings.storeName + '.');
+  }catch(err){
+    console.error('Checkout error:', err);
+    showToast('Could not place order. Check your connection and try again.');
+  }
+}
+
+/* ---------------- Admin login ---------------- */
+function checkAdminSession(){
+  isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+}
+
+function updateAdminUI(){
+  const btn = document.getElementById('adminBtn');
+  if(!btn) return;
+  btn.innerHTML = isAdmin
+    ? '<span>🔓</span><span class="label">Logout</span>'
+    : '<span>🔒</span><span class="label">Admin</span>';
+}
+
+function handleAdminButton(){
+  if(isAdmin){
+    isAdmin = false;
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    updateAdminUI();
+    renderProducts();
+    showToast('Logged out');
+  }else{
+    openLoginModal();
+  }
+}
+
+function openLoginModal(){
+  document.getElementById('loginError').textContent = '';
+  document.getElementById('loginPassword').value = '';
+  document.getElementById('loginOverlay').classList.add('show');
+  setTimeout(()=>document.getElementById('loginPassword').focus(), 100);
+}
+
+function closeLoginModal(){
+  document.getElementById('loginOverlay').classList.remove('show');
+  pendingAction = null;
+}
+
+function doLogin(){
+  const entered = document.getElementById('loginPassword').value;
+  if(entered === (settings.adminPassword || 'jomart123')){
+    isAdmin = true;
+    sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+    updateAdminUI();
+    closeLoginModal();
+    renderProducts();
+    showToast('Welcome back, Admin');
+    if(pendingAction === 'addProduct'){
+      pendingAction = null;
+      openAddProductDrawerInternal();
+    } else if(pendingAction === 'settings'){
+      pendingAction = null;
+      openSettingsDrawer();
+    } else if(typeof pendingAction === 'object' && pendingAction?.type === 'edit'){
+      const targetId = pendingAction.id;
+      pendingAction = null;
+      openProductEditor(targetId);
+    }
+  }else{
+    document.getElementById('loginError').textContent = 'Incorrect password. Try again.';
+  }
+}
+
+/* ---------------- Add & Edit Product ---------------- */
+function sanitizeKey(name){
+  return name.trim().replace(/[.#$/\[\]]/g, '').replace(/\s+/g, '_');
+}
+
+function openProductEditor(id){
+  if(!isAdmin){
+    pendingAction = { type: 'edit', id };
+    openLoginModal();
+    return;
+  }
+
+  const catList = document.getElementById('npCatList');
+  const cats = Array.from(new Set(products.map(p=>p.category))).filter(Boolean);
+  if(catList) catList.innerHTML = cats.map(c=>`<option value="${escapeHtml(c)}">`).join('');
+
+  document.getElementById('editProductId').value = id || '';
+  const deleteBtn = document.getElementById('npDeleteBtn');
+  if(deleteBtn) deleteBtn.style.display = id ? 'inline-block' : 'none';
+
+  const preview = document.getElementById('npImagePreview');
+  currentSelectedBase64 = null;
+
+  if(id){
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('productDrawerTitle').textContent = 'Edit Product';
+    document.getElementById('npName').value = p.name || '';
+    document.getElementById('npPrice').value = p.price ?? '';
+    document.getElementById('npOldPrice').value = p.oldPrice ?? '';
+    document.getElementById('npUnit').value = p.unit || '';
+    document.getElementById('npCategory').value = p.category || '';
+    document.getElementById('npEmoji').value = p.emoji || '🛒';
+    document.getElementById('npStock').checked = p.inStock !== false;
+    document.getElementById('npImage').value = '';
+
+    const imgSrc = localImageData[id] || p.imageUrl;
+    if(imgSrc && preview){
+      preview.src = imgSrc;
+      preview.style.display = 'block';
+    }else if(preview){
+      preview.src = '';
+      preview.style.display = 'none';
+    }
+  } else {
+    document.getElementById('productDrawerTitle').textContent = 'Add Product';
+    document.getElementById('npName').value = '';
+    document.getElementById('npPrice').value = '';
+    document.getElementById('npOldPrice').value = '';
+    document.getElementById('npUnit').value = '';
+    document.getElementById('npCategory').value = '';
+    document.getElementById('npEmoji').value = '🛒';
+    document.getElementById('npStock').checked = true;
+    document.getElementById('npImage').value = '';
+    if(preview){
+      preview.src = '';
+      preview.style.display = 'none';
+    }
+  }
+
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('addProductDrawer').classList.add('show');
+}
+
+function openAddProductDrawerInternal(){
+  openProductEditor(null);
+}
+
+function openAddProductDrawer(){
+  if(!isAdmin){
+    pendingAction = 'addProduct';
+    openLoginModal();
+    return;
+  }
+  openAddProductDrawerInternal();
+}
+
+function closeAddProductDrawer(){
+  document.getElementById('addProductDrawer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+let currentSelectedBase64 = null;
+
+function previewNewProductImage(event){
+  const file = event.target.files[0];
+  const preview = document.getElementById('npImagePreview');
+  currentSelectedBase64 = null;
+
+  if(!file){ 
+    if(preview){ preview.style.display = 'none'; preview.src = ''; }
+    return; 
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    currentSelectedBase64 = e.target.result;
+    if(preview){
+      preview.src = currentSelectedBase64;
+      preview.style.display = 'block';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submitNewProduct(){
+  const editId = document.getElementById('editProductId').value;
+  const name = document.getElementById('npName').value.trim();
+  const price = parseFloat(document.getElementById('npPrice').value);
+  const oldPriceRaw = document.getElementById('npOldPrice').value;
+  const oldPrice = oldPriceRaw ? parseFloat(oldPriceRaw) : null;
+  const unit = document.getElementById('npUnit').value.trim();
+  const category = document.getElementById('npCategory').value.trim() || 'Uncategorized';
+  const emoji = document.getElementById('npEmoji').value.trim() || '🛒';
+  const inStock = document.getElementById('npStock').checked;
+
+  if(!name){ showToast('Please enter a product name'); return; }
+  if(isNaN(price) || price < 0){ showToast('Please enter a valid price'); return; }
+
+  const productData = {name, price, oldPrice, unit, category, emoji, inStock, featured:false};
+
+  try{
+    const key = editId || sanitizeKey(name);
+
+    if(currentSelectedBase64){
+      saveLocalImage(key, currentSelectedBase64);
+    }
+
+    if(editId){
+      await update(ref(database, 'products/' + editId), productData);
+      showToast('Product updated: ' + name);
+    } else {
+      await set(ref(database, 'products/' + key), productData);
+      showToast('Product added: ' + name);
+    }
+
+    closeAddProductDrawer();
+  }catch(err){
+    console.error('Save product error:', err);
+    showToast('Could not save product. Check your connection.');
+  }
+}
+
+/* ---------------- Delete Product ---------------- */
+async function quickDeleteProduct(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm(`Are you sure you want to delete "${p.name}"?`)) return;
+
+  try {
+    await remove(ref(database, 'products/' + id));
+    deleteLocalImage(id);
+    delete cart[id];
+    saveCart();
+    updateCartCount();
+    showToast(`Deleted "${p.name}"`);
+  } catch(err) {
+    console.error('Delete error:', err);
+    showToast('Could not delete product. Check your connection.');
+  }
+}
+
+async function deleteProductFromDrawer(){
+  const id = document.getElementById('editProductId').value;
+  if(!id) return;
+  
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm(`Are you sure you want to delete "${p.name}"?`)) return;
+
+  try {
+    await remove(ref(database, 'products/' + id));
+    deleteLocalImage(id);
+    delete cart[id];
+    saveCart();
+    updateCartCount();
+    closeAddProductDrawer();
+    showToast(`Deleted "${p.name}"`);
+  } catch(err) {
+    console.error('Delete error:', err);
+    showToast('Could not delete product. Check your connection.');
+  }
+}
+
+/* ---------------- Expose handlers globally to window ---------------- */
+window.changeQty = changeQty;
+window.renderProducts = renderProducts;
+window.openDrawer = openDrawer;
+window.closeAllDrawers = closeAllDrawers;
+window.closeDrawer = closeAllDrawers;
+window.openSettingsDrawer = openSettingsDrawer;
+window.closeSettingsDrawer = closeSettingsDrawer;
+window.handlePresetCurrencyChange = handlePresetCurrencyChange;
+window.saveCurrencySetting = saveCurrencySetting;
+window.checkout = checkout;
+window.handleAdminButton = handleAdminButton;
+window.openLoginModal = openLoginModal;
+window.closeLoginModal = closeLoginModal;
+window.doLogin = doLogin;
+window.openProductEditor = openProductEditor;
+window.openAddProductDrawer = openAddProductDrawer;
+window.closeAddProductDrawer = closeAddProductDrawer;
+window.previewNewProductImage = previewNewProductImage;
+window.submitNewProduct = submitNewProduct;
+window.quickDeleteProduct = quickDeleteProduct;
+window.deleteProductFromDrawer = deleteProductFromDrawer;
+
+/* ---------------- Live Firebase sync ---------------- */
+onValue(productsRef, (snapshot)=>{
+  const data = snapshot.val() || {};
+  products = Object.entries(data).map(([id, val])=>({id, ...val}));
+  renderCategories();
+  renderProducts();
+  renderAdminProductList();
+}, (err)=>{
+  console.error('Firebase products read error:', err);
+  const grid = document.getElementById('productGrid');
+  if(grid){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><h3>Could not load products</h3><p>Check your internet connection and try again.</p></div>`;
+  }
+});
+
+onValue(settingsRef, (snapshot)=>{
+  const data = snapshot.val() || {};
+  settings = { storeName: 'Jo Mart', currency: '$', adminPassword: 'jomart123', ...data };
+  const nameDisp = document.getElementById('storeNameDisplay');
+  if(nameDisp) nameDisp.textContent = settings.storeName;
+  const footDisp = document.getElementById('footerStoreName');
+  if(footDisp) footDisp.textContent = settings.storeName + ' Supermarket';
+  document.title = 'Full Product List — ' + settings.storeName + ' Supermarket';
+  renderProducts();
+  renderCartBody();
+  renderAdminProductList();
+}, (err)=>{
+  console.error('Firebase settings read error:', err);
+});
+
+/* ---------------- Init ---------------- */
+loadLocalImages();
+loadCart();
+updateCartCount();
+checkAdminSession();
+updateAdminUI();
+</script>
+
+</body>
+</html>
